@@ -1,0 +1,7 @@
+replicas:
+  distogram: 4
+  background_distogram: 4
+  torsion: 1
+crop_sizes: [64, 128, 256]
+batch_size: 1
+

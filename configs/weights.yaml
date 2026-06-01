@@ -1,0 +1,4 @@
+initialization:
+  mode: random
+  checkpoint_path: ""
+

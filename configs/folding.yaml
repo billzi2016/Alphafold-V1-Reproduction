@@ -1,0 +1,7 @@
+optimizer:
+  name: adam
+  learning_rate: 0.01
+  steps: 2000
+restarts: 8
+use_rosetta_relax: false
+

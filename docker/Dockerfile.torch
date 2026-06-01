@@ -1,0 +1,14 @@
+FROM python:3.11-slim
+
+WORKDIR /workspace
+
+COPY requirements/base.txt /tmp/requirements-base.txt
+COPY requirements/torch.txt /tmp/requirements-torch.txt
+RUN pip install --no-cache-dir -r /tmp/requirements-base.txt \
+    && pip install --no-cache-dir -r /tmp/requirements-torch.txt
+
+COPY . /workspace
+RUN pip install --no-cache-dir -e .
+
+ENTRYPOINT ["/workspace/docker/entrypoint.sh"]
+

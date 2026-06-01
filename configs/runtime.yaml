@@ -1,0 +1,7 @@
+project_root: .
+log_level: INFO
+outputs_dir: outputs
+data_dir: data
+device: cpu
+seed: 7
+

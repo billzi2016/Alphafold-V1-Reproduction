@@ -1,0 +1,6 @@
+# 外部工具通常通过系统包、容器镜像或手动安装接入。
+# HH-suite
+# PSI-BLAST
+# TM-score
+# lDDT
+

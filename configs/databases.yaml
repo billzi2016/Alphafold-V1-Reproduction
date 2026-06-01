@@ -1,0 +1,14 @@
+databases:
+  pdb:
+    path: data/external/pdb
+    version: "2018-03-15"
+  cath:
+    path: data/external/cath
+    version: "2018-03-16"
+  uniclust30:
+    path: data/external/uniclust30_2017_10
+    version: "2017-10"
+  nr:
+    path: data/external/nr_2017_12_15
+    version: "2017-12-15"
+

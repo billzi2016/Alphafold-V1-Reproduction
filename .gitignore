@@ -1,0 +1,56 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Test and lint cache
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# macOS
+.DS_Store
+
+# Local build artifacts
+build/
+dist/
+*.egg-info/
+
+# External tool intermediate files
+*.a3m
+*.hhm
+*.pssm
+
+# Runtime outputs
+outputs/**
+!outputs/
+!outputs/features/
+!outputs/datasets/
+!outputs/checkpoints/
+!outputs/logs/
+!outputs/inference/
+!outputs/folded/
+!outputs/evaluation/
+!outputs/reports/
+!outputs/**/.gitkeep
+!outputs/.gitkeep
+
+# Data payloads
+data/raw/**
+data/external/**
+data/interim/**
+data/processed/**
+!data/
+!data/raw/
+!data/external/
+!data/interim/
+!data/processed/
+!data/manifests/
+!data/**/.gitkeep
+!data/manifests/**
+
