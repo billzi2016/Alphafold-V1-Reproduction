@@ -1,27 +1,27 @@
 # AlphaFold v1 Reproduction
 
-本项目用于复现 AlphaFold v1 / CASP13 方法，目标是提供一个基于 PyTorch 的现代工程实现，覆盖特征构建、模型训练、推理、结构优化与评估的完整链路。
+This project reproduces the AlphaFold v1 / CASP13 pipeline. The goal is to provide a modern PyTorch-based engineering implementation that covers the full chain of feature construction, model training, inference, structure optimization, and evaluation.
 
-## 当前状态
+## Current Status
 
-当前仓库已建立基础工程骨架，包含：
+The repository already has the foundational project skeleton in place, including:
 
-- 项目配置与依赖管理
-- CLI 入口
-- 日志与 provenance 记录
-- FASTA 解析与清洗
-- 数据路径与资源检查
-- 特征张量构建
-- 最小可训练 PyTorch 闭环
-- Distogram 推理、RR 导出、folding 与评估主链路
+- Project configuration and dependency management
+- CLI entry points
+- Logging and provenance tracking
+- FASTA parsing and cleaning
+- Data path and resource validation
+- Feature tensor construction
+- A minimal trainable PyTorch loop
+- The main distogram inference, RR export, folding, and evaluation pipeline
 
-后续将继续补齐或增强：
+The following areas will continue to be added or improved:
 
-- 更接近论文版本的网络结构
-- 更完整的外部工具链接入
-- 更细粒度的 benchmark 与数据流程
+- A network architecture closer to the original paper
+- More complete integration with external tools
+- More fine-grained benchmarking and data workflows
 
-## 安装
+## Installation
 
 ```bash
 python -m venv .venv
@@ -32,7 +32,7 @@ pip install -r requirements/dev.txt
 pip install -e .
 ```
 
-## 常用命令
+## Common Commands
 
 ```bash
 af1 inspect-env
@@ -47,24 +47,24 @@ af1 fold --prediction outputs/inference/sample_pred.npz --output-pdb outputs/fol
 af1 evaluate --pred outputs/folded/sample_pred.pdb --native path/to/native.pdb --output-prefix outputs/evaluation/sample
 ```
 
-其中：
+Notes:
 
-- `infer-distogram` 的 `--checkpoint` 可以重复传入，用于多 replica 聚合推理
-- `prepare-dataset` 当前要求显式提供 `--native-pdb`，用真实结构生成监督标签
-- `run` 子命令已经实现，会串联 `prepare-dataset -> train -> infer-distogram -> fold -> evaluate`
+- `infer-distogram` accepts repeated `--checkpoint` arguments for multi-replica ensemble inference
+- `prepare-dataset` currently requires an explicit `--native-pdb` to generate supervised labels from the real structure
+- The `run` subcommand is already implemented and chains `prepare-dataset -> train -> infer-distogram -> fold -> evaluate`
 
-## 目录说明
+## Directory Overview
 
-- `configs/`：运行、训练、推理、folding 配置
-- `docker/`：容器环境
-- `scripts/`：批处理与入口脚本
-- `src/af1_repro/`：核心源码
-- `tests/`：测试
-- `data/`：输入与中间数据目录
-- `outputs/`：训练、推理、folding、评估产物目录
+- `configs/`: runtime, training, inference, and folding configuration
+- `docker/`: container environment files
+- `scripts/`: batch scripts and helper entry points
+- `src/af1_repro/`: core source code
+- `tests/`: tests
+- `data/`: input and intermediate data directories
+- `outputs/`: training, inference, folding, and evaluation artifact directories
 
-## 原则
+## Principles
 
-- 使用真实方法复现，不引入伪造结果
-- 代码中的核心逻辑采用详尽中文注释
-- 对外部数据库采用显式配置与校验
+- Reproduce the real method without introducing fabricated results
+- Keep core logic in the codebase thoroughly documented with Chinese comments
+- Use explicit configuration and validation for external databases
